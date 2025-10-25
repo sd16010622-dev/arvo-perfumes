@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arvo — Luxury Perfumes</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: #111;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+    header {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                  url('https://images.unsplash.com/photo-1518733057094-95b53194cc0d?w=1800') center/cover no-repeat;
+    }
+    header h1 { font-size: 3.2em; letter-spacing: 2px; }
+    header p { font-size: 1.2em; color: #ddd; margin-top: 10px; }
+    #searchContainer {
+      text-align: center;
+      margin: 40px 0 20px;
+    }
+    #searchInput {
+      padding: 10px 15px;
+      width: 90%;
+      max-width: 400px;
+      border-radius: 50px;
+      border: none;
+      font-size: 1em;
+      outline: none;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 0 20px 50px 20px;
+    }
+    .product-card {
+      background: #222;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255,255,255,0.2);
+    }
+    .product-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+    .product-card:hover img { transform: scale(1.05); }
+    .product-info {
+      padding: 20px;
+      text-align: center;
+    }
+    .product-info h3 { color: #fff; font-size: 1.3em; margin-bottom: 8px; }
+    .product-info p { color: #aaa; font-size: 0.95em; }
+    .footer {
+      background: #000;
+      text-align: center;
+      padding: 40px 20px;
+      color: #ccc;
+    }
+    .footer a { color: #fff; text-decoration: none; font-weight: bold; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 2.2em; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Arvo</h1>
+  <p>Curated Luxury Perfume Collection</p>
+</header>
+
+<div id="searchContainer">
+  <input type="text" id="searchInput" placeholder="Search perfumes by name or brand..." />
+</div>
+
+<section class="products" id="productGrid">
+  <!-- Product cards will be injected here by JS -->
+</section>
+
+<div class="footer">
+  <p>More products coming soon…</p>
+  <p>For more information, DM us on <a href="https://instagram.com/YourInstagramHandle" target="_blank">Instagram</a></p>
+</div>
+
+<script>
+  const perfumes = [
+    {brand:"Tom Ford", name:"Neroli Portofino", img:"https://www.tomfordbeauty.com/product/neroli-portofino-eau-de-parfum", desc:"Fresh, citrusy, Mediterranean vibes"},
+    {brand:"Tom Ford", name:"Ombre Leather", img:"https://www.tomfordbeauty.com/product/ombre-leather-eau-de-parfum", desc:"Bold leather scent"},
+    {brand:"Tom Ford", name:"Vanilla Sex", img:"https://www.tomfordbeauty.com/product/vanilla-sex-eau-de-parfum", desc:"Warm, sweet, sensual"},
+    {brand:"Tom Ford", name:"Lost Cherry", img:"https://www.tomfordbeauty.com/product/lost-cherry-eau-de-parfum", desc:"Fruity, dark cherry fragrance"},
+    {brand:"Tom Ford", name:"Soleil Blanc", img:"https://www.tomfordbeauty.com/product/soleil-blanc-eau-de-parfum", desc:"Bright, sunny, floral notes"},
+    {brand:"Tom Ford", name:"Tobacco Vanille", img:"https://www.tomfordbeauty.com/product/tobacco-vanille-eau-de-parfum", desc:"Spicy, warm vanilla tobacco"},
+    {brand:"Tom Ford", name:"Black Orchid", img:"https://www.tomfordbeauty.com/product/black-orchid-eau-de-parfum", desc:"Deep, luxurious floral fragrance"},
+    {brand:"Jean Paul Gaultier", name:"Scandal", img:"https://www.jeanpaulgaultier.com/en-int/scandal-eau-de-parfum-75ml-1", desc:"Bold, energetic fragrance"},
+    {brand:"Paco Rabanne", name:"1 Million", img:"https://www.pacorabanne.com/en-int/1-million-eau-de-toilette-100ml-1", desc:"Spicy, fresh, modern classic"},
+    {brand:"Valentino", name:"Valentino Uomo", img:"https://www.valentino.com/en-int/valentino-roma-100ml-1", desc:"Elegant, leather, smooth scent"},
+    {brand:"Prada", name:"Prada Milano", img:"https://www.prada.com/us/en/women/fragrances/men/fragrance/amber-absolute-eau-de-parfum-100ml-1", desc:"Sophisticated, classic"},
+    {brand:"Louis Vuitton", name:"Afternoon Swim", img:"https://www.louisvuitton.com/eng-en/products/afternoon-swim-100ml-1", desc:"Fresh, aquatic fragrance"},
+    {brand:"Louis Vuitton", name:"Imagination", img:"https://www.louisvuitton.com/eng-en/products/imagination-100ml-1", desc:"Creative, airy scent"},
+    {brand:"Louis Vuitton", name:"Ombre Nomade", img:"https://www.louisvuitton.com/eng-en/products/ombre-nomade-100ml-1", desc:"Woody, nomadic style"},
+    {brand:"Creed", name:"Aventus", img:"https://www.creedboutique.com/aventus-eau-de-parfum-100ml-1", desc:"Fruity, masculine, iconic"},
+    {brand:"Chanel", name:"Blue de Chanel", img:"https://www.chanel.com/us/fragrance/p/118010/allure-homme-sport-eau-de-toilette/", desc:"Fresh, citrusy, modern"},
+    {brand:"Dior", name:"Sauvage", img:"https://www.dior.com/en_us/products/beauty-Y0992070-sauvage-eau-de-toilette", desc:"Spicy, fresh, bold"},
+    {brand:"Dior", name:"Sauvage Elixir", img:"https://www.dior.com/en_us/products/beauty-Y0992071-sauv_
